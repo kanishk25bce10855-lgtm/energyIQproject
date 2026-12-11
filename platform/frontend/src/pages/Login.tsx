@@ -18,6 +18,18 @@ export default function Login() {
   const field = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }))
 
+  function switchTab(nextTab: 'login' | 'register') {
+    if (nextTab === tab) return
+    setTab(nextTab)
+    setForm((current) => ({
+      ...current,
+      email: '',
+      username: nextTab === 'login' ? 'demo' : '',
+      password: nextTab === 'login' ? 'demo1234' : '',
+      full_name: '',
+    }))
+  }
+
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
@@ -73,7 +85,7 @@ export default function Login() {
             {(['login', 'register'] as const).map((t) => (
               <button
                 key={t}
-                onClick={() => setTab(t)}
+                onClick={() => switchTab(t)}
                 className={`pb-3 mr-4 text-sm font-medium border-b-2 transition-colors ${
                   tab === t
                     ? 'border-lime-500 text-lime-400'

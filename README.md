@@ -46,14 +46,15 @@ project root. Requests to `/api/*` and `/ws` route to the backend; all other
 paths route to the frontend. The standalone CSV script in `analysis/` is not a
 web service and is not included in the deployment.
 
-For a temporary demo, set `DATABASE_URL` to `sqlite:////tmp/energyiq.db` in the
-Vercel project's environment variables. This uses temporary, instance-local
-storage: data can disappear between invocations and is not shared across
-instances. Do not use this setup for durable or production data.
+For reliable registration, configure `DATABASE_URL` in the Vercel project's
+environment variables with a managed PostgreSQL connection string. The backend
+accepts `postgres://` and `postgresql://` URLs. SQLite is suitable for local
+development only; Vercel's temporary filesystem does not provide durable,
+shared account storage.
 
 Also set `SECRET_KEY` to a stable, randomly generated value in the Vercel
 project's environment variables so login tokens can be validated consistently
-across function instances.
+across function instances. Never commit either value to the repository.
 
 ## Suggested presentation flow
 
