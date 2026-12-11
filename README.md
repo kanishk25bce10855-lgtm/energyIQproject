@@ -38,6 +38,19 @@ the original generated sample is corrected to 15-minute energy totals and
 refreshed if it is more than a day old; user-entered and live simulation
 readings are left unchanged.
 
+## Deploy on Vercel
+
+The root `vercel.json` configures the `backend` and `frontend` as Vercel
+services. Import this repository into Vercel using the repository root as the
+project root. Requests to `/api/*` and `/ws` route to the backend; all other
+paths route to the frontend. The standalone CSV script in `analysis/` is not a
+web service and is not included in the deployment.
+
+For a temporary demo, set `DATABASE_URL` to `sqlite:////tmp/energyiq.db` in the
+Vercel project's environment variables. This uses temporary, instance-local
+storage: data can disappear between invocations and is not shared across
+instances. Do not use this setup for durable or production data.
+
 ## Suggested presentation flow
 
 1. Show the dashboard and explain that its historical readings are generated
