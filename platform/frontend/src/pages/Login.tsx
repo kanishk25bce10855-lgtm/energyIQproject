@@ -2,10 +2,22 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Zap, Eye, EyeOff } from 'lucide-react'
+import axios from 'axios'
 import toast from 'react-hot-toast'
 import { authApi } from '../api/client'
 import { useAuthStore } from '../store/authStore'
 import { ThemeToggle } from '../components/ui/ThemeToggle'
+
+function getAuthErrorMessage(error: unknown, fallback: string): string {
+  if (!axios.isAxiosError(error)) return fallback
+  if (!error.response) return 'Unable to reach the server. Check your connection.'
+  if (error.response.status >= 500) {
+    return `Server error (${error.response.status}). Please try again later.`
+  }
+
+  const detail = (error.response.data as { detail?: unknown } | undefined)?.detail
+  return typeof detail === 'string' ? detail : fallback
+}
 
 export default function Login() {
   const navigate = useNavigate()
@@ -37,8 +49,8 @@ export default function Login() {
       const res = await authApi.login(form.username, form.password)
       setAuth(res.data.access_token, res.data.user)
       navigate('/')
-    } catch {
-      toast.error('Invalid credentials')
+    } catch (error) {
+      toast.error(getAuthErrorMessage(error, 'Invalid credentials'))
     } finally {
       setLoading(false)
     }
@@ -51,8 +63,8 @@ export default function Login() {
       const res = await authApi.register(form)
       setAuth(res.data.access_token, res.data.user)
       navigate('/')
-    } catch (err: any) {
-      toast.error(err.response?.data?.detail || 'Registration failed')
+    } catch (error) {
+      toast.error(getAuthErrorMessage(error, 'Registration failed'))
     } finally {
       setLoading(false)
     }
