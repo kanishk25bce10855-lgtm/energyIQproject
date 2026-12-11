@@ -51,6 +51,10 @@ Vercel project's environment variables. This uses temporary, instance-local
 storage: data can disappear between invocations and is not shared across
 instances. Do not use this setup for durable or production data.
 
+Also set `SECRET_KEY` to a stable, randomly generated value in the Vercel
+project's environment variables so login tokens can be validated consistently
+across function instances.
+
 ## Suggested presentation flow
 
 1. Show the dashboard and explain that its historical readings are generated
