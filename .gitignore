@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
+platform/frontend/dist/
+platform/backend/energyiq.db
+platform/backend/energyiq.db-shm
+platform/backend/energyiq.db-wal

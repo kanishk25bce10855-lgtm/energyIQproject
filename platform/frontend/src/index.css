@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-surface-default: 15 17 23;
+    --color-surface-50: 26 29 39;
+    --color-surface-100: 21 24 33;
+    --color-surface-200: 15 17 23;
+    --color-surface-300: 10 12 18;
+    --color-border: 30 33 48;
+    --color-border-light: 37 42 58;
+    --color-slate-50: 248 250 252;
+    --color-slate-100: 241 245 249;
+    --color-slate-200: 226 232 240;
+    --color-slate-300: 203 213 225;
+    --color-slate-400: 148 163 184;
+    --color-slate-500: 100 116 139;
+    --color-slate-600: 71 85 105;
+    --color-slate-700: 51 65 85;
+    --color-slate-800: 30 41 59;
+    --color-slate-900: 15 23 42;
+    --color-slate-950: 2 6 23;
+    --color-lime-400: 163 230 53;
+    --color-lime-500: 132 204 22;
+    --chart-grid: #1e2130;
+    --chart-label: #475569;
+    --chart-tooltip-bg: #1a1d27;
+    --chart-tooltip-border: #1e2130;
+    --chart-muted-bar: #1e3a1e;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --color-surface-default: 248 250 252;
+    --color-surface-50: 255 255 255;
+    --color-surface-100: 248 250 252;
+    --color-surface-200: 241 245 249;
+    --color-surface-300: 226 232 240;
+    --color-border: 203 213 225;
+    --color-border-light: 148 163 184;
+    --color-slate-50: 15 23 42;
+    --color-slate-100: 15 23 42;
+    --color-slate-200: 30 41 59;
+    --color-slate-300: 51 65 85;
+    --color-slate-400: 71 85 105;
+    --color-slate-500: 100 116 139;
+    --color-slate-600: 100 116 139;
+    --color-slate-700: 203 213 225;
+    --color-slate-800: 226 232 240;
+    --color-slate-900: 241 245 249;
+    --color-slate-950: 248 250 252;
+    --color-lime-400: 77 124 15;
+    --color-lime-500: 101 163 13;
+    --chart-grid: #cbd5e1;
+    --chart-label: #64748b;
+    --chart-tooltip-bg: #ffffff;
+    --chart-tooltip-border: #cbd5e1;
+    --chart-muted-bar: #dcfce7;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface-200 text-slate-200 font-sans antialiased;
+    margin: 0;
+    padding: 0;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-300;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-500;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-50 border border-border rounded-xl p-5;
+  }
+  .card-sm {
+    @apply bg-surface-50 border border-border rounded-lg p-4;
+  }
+  .metric-label {
+    @apply text-xs font-medium text-slate-500 uppercase tracking-wider;
+  }
+  .metric-value {
+    @apply text-2xl font-semibold text-slate-100 font-mono;
+  }
+  .metric-value-lg {
+    @apply text-3xl font-bold text-slate-100 font-mono;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-green  { @apply badge bg-lime-400/10 text-lime-400 border border-lime-400/20; }
+  .badge-orange { @apply badge bg-orange-400/10 text-orange-400 border border-orange-400/20; }
+  .badge-red    { @apply badge bg-red-400/10 text-red-400 border border-red-400/20; }
+  .badge-blue   { @apply badge bg-blue-400/10 text-blue-400 border border-blue-400/20; }
+  .badge-gray   { @apply badge bg-slate-400/10 text-slate-400 border border-slate-400/20; }
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer;
+  }
+  .btn-primary {
+    @apply btn bg-lime-500 hover:bg-lime-400 text-black;
+  }
+  .btn-secondary {
+    @apply btn bg-surface-50 hover:bg-border-light text-slate-300 border border-border;
+  }
+  .btn-danger {
+    @apply btn bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20;
+  }
+  .input {
+    @apply bg-surface-300 border border-border rounded-lg px-3 py-2 text-sm text-slate-200
+           placeholder-slate-500 focus:outline-none focus:border-lime-500/50 focus:ring-1 focus:ring-lime-500/20
+           transition-colors w-full;
+  }
+  .select {
+    @apply input appearance-none cursor-pointer;
+  }
+}
+
+/* Recharts tooltip */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--chart-tooltip-bg) !important;
+  border: 1px solid var(--chart-tooltip-border) !important;
+  border-radius: 8px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px !important;
+  color: rgb(var(--color-slate-200)) !important;
+}
+
+/* Animated gradient ring for live indicator */
+@keyframes ring-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(163, 230, 53, 0); }
+}
+.live-ring {
+  animation: ring-pulse 2s ease-in-out infinite;
+}
